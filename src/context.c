@@ -22,69 +22,59 @@
 
 #define CONTEXT_TAG install("utf8::context")
 
-
 struct context {
-	void *data;
-	void (*destroy_func)(void *);
+  void* data;
+  void (*destroy_func)(void*);
 };
 
-
-void rutf8_free_context(SEXP x)
-{
-        struct context *ctx = R_ExternalPtrAddr(x);
-        R_SetExternalPtrAddr(x, NULL);
-	if (ctx) {
-		if (ctx->destroy_func) {
-			(ctx->destroy_func)(ctx->data);
-		}
-		free(ctx->data);
-		free(ctx);
-	}
+void rutf8_free_context(SEXP x) {
+  struct context* ctx = R_ExternalPtrAddr(x);
+  R_SetExternalPtrAddr(x, NULL);
+  if (ctx) {
+    if (ctx->destroy_func) {
+      (ctx->destroy_func)(ctx->data);
+    }
+    free(ctx->data);
+    free(ctx);
+  }
 }
 
+SEXP rutf8_alloc_context(size_t size, void (*destroy_func)(void*)) {
+  SEXP ans;
+  struct context* ctx = NULL;
+  void* obj = NULL;
+  int err = 0;
 
-SEXP rutf8_alloc_context(size_t size, void (*destroy_func)(void *))
-{
-	SEXP ans;
-	struct context *ctx = NULL;
-	void *obj = NULL;
-	int err = 0;
+  PROTECT(ans = R_MakeExternalPtr(NULL, CONTEXT_TAG, R_NilValue));
+  R_RegisterCFinalizerEx(ans, rutf8_free_context, TRUE);
 
-	PROTECT(ans = R_MakeExternalPtr(NULL, CONTEXT_TAG, R_NilValue));
-        R_RegisterCFinalizerEx(ans, rutf8_free_context, TRUE);
+  TRY_ALLOC(obj = calloc(1, size == 0 ? 1 : size));
+  TRY_ALLOC(ctx = calloc(1, sizeof(*ctx)));
 
-	TRY_ALLOC(obj = calloc(1, size == 0 ? 1 : size));
-	TRY_ALLOC(ctx = calloc(1, sizeof(*ctx)));
-
-	ctx->data = obj;
-	ctx->destroy_func = destroy_func;
-        R_SetExternalPtrAddr(ans, ctx);
-	ctx = NULL;
-	obj = NULL;
+  ctx->data = obj;
+  ctx->destroy_func = destroy_func;
+  R_SetExternalPtrAddr(ans, ctx);
+  ctx = NULL;
+  obj = NULL;
 exit:
-	free(ctx);
-	free(obj);
-	CHECK_ERROR(err);
-	UNPROTECT(1);
-	return ans;
+  free(ctx);
+  free(obj);
+  CHECK_ERROR(err);
+  UNPROTECT(1);
+  return ans;
 }
 
-
-int rutf8_is_context(SEXP x)
-{
-	return ((TYPEOF(x) == EXTPTRSXP)
-                && (R_ExternalPtrTag(x) == CONTEXT_TAG));
+int rutf8_is_context(SEXP x) {
+  return ((TYPEOF(x) == EXTPTRSXP) && (R_ExternalPtrTag(x) == CONTEXT_TAG));
 }
 
+void* rutf8_as_context(SEXP x) {
+  struct context* ctx;
 
-void *rutf8_as_context(SEXP x)
-{
-	struct context *ctx;
+  if (!rutf8_is_context(x)) {
+    error("invalid context object");
+  }
 
-	if (!rutf8_is_context(x)) {
-		error("invalid context object");
-	}
-
-	ctx = R_ExternalPtrAddr(x);
-	return ctx->data;
+  ctx = R_ExternalPtrAddr(x);
+  return ctx->data;
 }
