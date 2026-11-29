@@ -1,0 +1,2 @@
+# Vendored: utf8lite, replaced wholesale on upgrade.
+src/utf8lite/**
