@@ -1,5 +1,12 @@
 <!-- NEWS.md is maintained by https://fledge.cynkra.com, contributors should not edit this file -->
 
+# utf8 1.2.6.9029 (2026-12-03)
+
+## Chore
+
+- Auto-update from GitHub Actions (#140).
+
+
 # utf8 1.2.6.9028 (2026-11-27)
 
 ## Chore
