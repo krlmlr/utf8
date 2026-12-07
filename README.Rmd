@@ -1,22 +1,50 @@
 ---
-output: downlit::readme_document
+output: cynkratemplate::readme_document
 ---
-<!-- README.md is generated from README.Rmd. Please edit that file -->
 
-```{r, echo = FALSE}
+<!-- README.md and index.md are generated from README.Rmd. Please edit that file. -->
+
+```{r, include = FALSE}
 knitr::opts_chunk$set(
-    collapse = TRUE,
-    comment = "#>",
-    fig.path = "README-"
+  collapse = TRUE,
+  comment = "#>",
+  fig.path = "man/figures/README-",
+  out.width = "100%"
 )
-options(width = 95)
+
+pkgload::load_all()
+
+set.seed(20230702)
+
+clean_output <- function(x, options) {
+  x <- gsub("0x[0-9a-f]+", "0xdeadbeef", x)
+  x <- gsub("dataframe_[0-9]*_[0-9]*", "      dataframe_42_42      ", x)
+  x <- gsub("[0-9]*\\.___row_number ASC", "42.___row_number ASC", x)
+
+  x
+}
+
+options(
+  cli.num_colors = 256,
+  cli.width = 80,
+  width = 80,
+  pillar.bold = TRUE,
+  pillar.min_title_chars = 5,
+  pillar.max_title_chars = 5,
+  pillar.max_footer_lines = 12
+)
+
+local({
+  hook_source <- knitr::knit_hooks$get("document")
+  knitr::knit_hooks$set(document = clean_output)
+})
 ```
 
-utf8
-====
+
+# utf8
 
 <!-- badges: start -->
-[![rcc](https://github.com/patperry/r-utf8/workflows/rcc/badge.svg)](https://github.com/patperry/r-utf8/actions)
+[![rcc](https://github.com/krlmlr/utf8/workflows/rcc/badge.svg)](https://github.com/krlmlr/utf8/actions)
 [![Coverage Status][codecov-badge]][codecov]
 [![CRAN Status][cran-badge]][cran]
 [![License][apache-badge]][apache]
@@ -24,17 +52,37 @@ utf8
 <!-- badges: end -->
 
 
-*utf8* is an R package for manipulating and printing UTF-8 text that fixes
-[multiple][windows-enc2utf8] [bugs][emoji-print] in R's UTF-8 handling.
+*utf8* is an R package for manipulating and printing UTF-8 text that fixes multiple bugs in R's UTF-8 handling.
 
 
-Installation
-------------
+## Goals and non-goals
+
+*utf8* aims to:
+
+- convert character data to UTF-8 from the encoding declared on it,
+  and fail loudly when that declaration turns out to be wrong
+- normalize text to Unicode composed normal form (NFC),
+  optionally case-folding it or applying the compatibility maps for NFKC
+- measure and format text by display width, counting wide characters such as emoji as two columns and combining marks as none
+- print UTF-8 text, emoji included, where R's own `print()` escapes it,
+  and report what the output connection can actually display with `output_utf8()` and `output_ansi()`
+- install everywhere, with no package dependencies beyond R itself
+
+It is explicitly not trying to:
+
+- guess an encoding from the bytes: `as_utf8()` converts from the declared `Encoding()` and throws an error when it cannot
+- convert text *out of* UTF-8 into some other encoding, which is what `iconv()` is for
+- read or write files: every function takes a character object that is already in your R session
+- be a text analysis package: these functions were split off from *corpus* in utf8 1.0.0, and tokenization and term statistics stayed behind
+- model the full range of character locales: only C and UTF-8 are handled,
+  and on Windows every non-C locale is treated as UTF-8
+
+## Installation
 
 ### Stable version
 
-*utf8* is [available on CRAN][cran]. To install the latest released version,
-run the following command in R:
+*utf8* is [available on CRAN][cran].
+To install the latest released version, run the following command in R:
 
 ```r
 install.packages("utf8")
@@ -45,12 +93,12 @@ install.packages("utf8")
 To install the latest development version, run the following:
 
 ```r
-devtools::install_github("patperry/r-utf8")
+# install.packages("pak")
+pak::pak("krlmlr/utf8")
 ```
 
 
-Usage
------
+## Usage
 
 ```{r}
 library(utf8)
@@ -58,8 +106,8 @@ library(utf8)
 
 ### Validate character data and convert to UTF-8
 
-Use `as_utf8()` to validate input text and convert to UTF-8 encoding. The
-function alerts you if the input text has the wrong declared encoding:
+Use `as_utf8()` to validate input text and convert to UTF-8 encoding.
+The function alerts you if the input text has the wrong declared encoding:
 
 ```{r, error = TRUE}
 # second entry is encoded in latin-1, but declared as UTF-8
@@ -93,9 +141,9 @@ utf8_normalize("𝖸𝗈 𝐔𝐧𝐢𝐜𝐨𝐝𝐞 𝗅 𝗁𝖾𝗋𝖽 𝕌
 
 ### Print emoji
 
-On some platforms (including MacOS), the R implementation of `print()` uses an
-outdated version of the Unicode standard to determine which characters are
-printable. Use `utf8_print()` for an updated print function:
+On some platforms (including MacOS),
+the R implementation of `print()` uses an outdated version of the Unicode standard to determine which characters are printable.
+Use `utf8_print()` for an updated print function:
 
 ```{r}
 print(intToUtf8(0x1F600 + 0:79)) # with default R print function
@@ -106,22 +154,26 @@ utf8_print(intToUtf8(0x1F600 + 0:79), chars = 1000) # higher character limit
 ```
 
 
-Citation
---------
+## Citation
 
 Cite *utf8* with the following BibTeX entry:
 
 ```{r echo = FALSE, comment = NA}
-print(suppressWarnings(citation("utf8")), "Bibtex")
+cit <- suppressWarnings(citation("utf8"))
+# Cite the release, not whatever development build happens to be installed:
+# `citation()` takes the version from the installed package, so a `.9xxx`
+# suffix would put this environment into the rendered README.
+cit$note <- sub("^(R package version [0-9]+[.][0-9]+[.][0-9]+)[.][0-9]+$", "\\1", cit$note)
+print(cit, "Bibtex")
 ```
 
 
-Contributing
-------------
+---
 
-The project maintainer welcomes contributions in the form of feature requests,
-bug reports, comments, unit tests, vignettes, or other code.  If you'd like to
-contribute, either
+## Contributing
+
+The project maintainer welcomes contributions in the form of feature requests, bug reports, comments, unit tests, vignettes, or other code.
+If you'd like to contribute, either
 
 - fork the repository and submit a pull request
 
@@ -136,12 +188,10 @@ and if you choose to contribute, you must adhere to its terms.
 [apache]: https://www.apache.org/licenses/LICENSE-2.0.html "Apache License, Version 2.0"
 [apache-badge]: https://img.shields.io/badge/License-Apache%202.0-blue.svg "Apache License, Version 2.0"
 [building]: #development-version "Building from Source"
-[codecov]: https://app.codecov.io/github/patperry/r-utf8?branch=main "Code Coverage"
-[codecov-badge]: https://codecov.io/github/patperry/r-utf8/coverage.svg?branch=main "Code Coverage"
-[conduct]: https://github.com/patperry/r-utf8/blob/main/CONDUCT.md "Contributor Code of Conduct"
+[codecov]: https://app.codecov.io/gh/krlmlr/utf8/tree/main "Code Coverage"
+[codecov-badge]: https://codecov.io/gh/krlmlr/utf8/graph/badge.svg "Code Coverage"
+[conduct]: https://github.com/krlmlr/utf8/blob/main/CONDUCT.md "Contributor Code of Conduct"
 [cran]: https://cran.r-project.org/package=utf8 "CRAN Page"
 [cran-badge]: https://www.r-pkg.org/badges/version/utf8 "CRAN Page"
 [cranlogs-badge]: https://cranlogs.r-pkg.org/badges/utf8 "CRAN Downloads"
-[emoji-print]: https://twitter.com/ptrckprry/status/887732831161425920 "MacOS Emoji Printing"
-[issues]: https://github.com/patperry/r-utf8/issues "Issues"
-[windows-enc2utf8]: https://twitter.com/ptrckprry/status/901494853758054401 "Windows enc2utf8 Bug"
+[issues]: https://github.com/krlmlr/utf8/issues "Issues"

@@ -1,6 +1,357 @@
 <!-- NEWS.md is maintained by https://fledge.cynkra.com, contributors should not edit this file -->
 
-# utf8 1.2.4.9001 (2025-04-30)
+# utf8 1.2.6.9029 (2026-12-03)
+
+## Chore
+
+- Auto-update from GitHub Actions (#140).
+
+
+# utf8 1.2.6.9028 (2026-11-27)
+
+## Chore
+
+- Tidy DESCRIPTION with usethis::use_tidy_description() (#137).
+
+## Continuous integration
+
+- Sync the workflows with cynkra/cynkratemplate (#136).
+
+
+# utf8 1.2.6.9027 (2026-11-27)
+
+## Continuous integration
+
+- Sync the workflows with cynkra/cynkratemplate (#134).
+
+
+# utf8 1.2.6.9026 (2026-10-10)
+
+## Chore
+
+- Auto-update from GitHub Actions (#132).
+
+
+# utf8 1.2.6.9025 (2026-09-28)
+
+## Chore
+
+- Auto-update from GitHub Actions (#131).
+
+## Continuous integration
+
+- Run coverage checks after pkgdown push.
+
+## Documentation
+
+- Point the badges at this repository (#118).
+
+
+# utf8 1.2.6.9024 (2026-09-26)
+
+- Refactor(ci): Serve the revdep scripts with the actions instead of copying them (cynkra/cynkratemplate#149).
+
+- Feat(ci): Run R-hub checks on every `cran-*` push, through `rhub-setup` and `rhub-check` actions (cynkra/cynkratemplate#145).
+
+- Feat(ci): Report coverage on pull requests from this repository (cynkra/cynkratemplate#146).
+
+- Ci: Bound every job with `timeout-minutes` (cynkra/cynkratemplate#144).
+
+- Fix(revdep2): Let a slice with no packages check nothing instead of failing (cynkra/cynkratemplate#150).
+
+- Feat: Build a binary package in every check job and share it as an artifact (cynkra/cynkratemplate#141).
+
+- Fix(ci): Collect the fleet's workflow fixes after the move to central actions (cynkra/cynkratemplate#139).
+
+
+# utf8 1.2.6.9023 (2026-09-14)
+
+## Documentation
+
+- Point the pkgdown site at this repository (#123).
+
+- Install the development version from this repository (#122).
+
+- State the goals and non-goals (#121).
+
+- Break lines at meaning boundaries (#120).
+
+- Point the badges at this repository (#118).
+
+- Harmonize README and pkgdown front page rendering (#119).
+
+- Use `pak::pak()` for the development install (#116).
+
+
+# utf8 1.2.6.9022 (2026-09-13)
+
+## Chore
+
+- Remove Copilot setup steps.
+
+## Documentation
+
+- State the goals and non-goals (#121).
+
+- Break lines at meaning boundaries (#120).
+
+- Harmonize README and pkgdown front page rendering (#119).
+
+## fledge
+
+- Bump version to 1.2.6.9021 (#117).
+
+- Bump version to 1.2.6.9020 (#115).
+
+- Bump version to 1.2.6.9019 (#114).
+
+
+# utf8 1.2.6.9021 (2026-09-13)
+
+## Features
+
+### ci
+
+- Align the `revdep2`, `revdep4` and `revdepx` subsystems with `rigraph`.
+
+## Chore
+
+- Auto-update from GitHub Actions (#111).
+
+## fledge
+
+- Bump version to 1.2.6.9018 (#113).
+
+- Bump version to 1.2.6.9017 (#112).
+
+
+# utf8 1.2.6.9020 (2026-09-05)
+
+## Bug fixes
+
+### ci
+
+- Backport kit fixes from `rigraph`, `duckdb-r` and `dm`.
+
+
+# utf8 1.2.6.9019 (2026-08-08)
+
+## Continuous integration
+
+- Wrap the commit status update into an action.
+
+- Route ccache through one-word compiler wrappers on Unix.
+
+- Name every step and restore the log entry `setup-pandoc` swallows.
+
+
+# utf8 1.2.6.9018 (2026-08-06)
+
+## Continuous integration
+
+- Add sharded `revdep2` workflow.
+
+## fledge
+
+- Bump version to 1.2.6.9012 (#105).
+
+## Uncategorized
+
+- Ci: Harden `workflow_run` workflows against untrusted pull requests (#106).
+
+
+# utf8 1.2.6.9017 (2026-08-05)
+
+## Chore
+
+- Auto-update from GitHub Actions (#102).
+
+- Auto-update from GitHub Actions (#99).
+
+- Auto-update from GitHub Actions (#111).
+
+## Continuous integration
+
+- Remove unused pr-commands workflow.
+
+## fledge
+
+- Bump version to 1.2.6.9010 (#103).
+
+
+# utf8 1.2.6.9016 (2026-07-28)
+
+## Chore
+
+- Auto-update from GitHub Actions (#96).
+
+## fledge
+
+- Bump version to 1.2.6.9008 (#97).
+
+- Bump version to 1.2.6.9007 (#95).
+
+
+# utf8 1.2.6.9015 (2026-07-25)
+
+## Continuous integration
+
+- Lock down `format-suggest` egress (audit → block).
+
+
+# utf8 1.2.6.9014 (2026-07-24)
+
+## Bug fixes
+
+### ci
+
+- Emit empty package matrix when there are no (rev)deps.
+
+## Continuous integration
+
+- Tweaks (#93).
+
+
+# utf8 1.2.6.9013 (2026-07-22)
+
+## Continuous integration
+
+- Run on Ubuntu 26.04.
+
+- Align workflows with template.
+
+
+# utf8 1.2.6.9012 (2026-05-24)
+
+## Continuous integration
+
+- Update ccache-action reference.
+
+- Bump action version.
+
+
+# utf8 1.2.6.9011 (2026-05-16)
+
+## Continuous integration
+
+- Sync (#86).
+
+
+# utf8 1.2.6.9010 (2026-05-14)
+
+## Chore
+
+- Add ccache to `.gitignore` and `.Rbuildignore`.
+
+## Continuous integration
+
+- Create snapshot update PR against correct branch.
+
+- Add reference to `/apply-patch` workflow in commit message.
+
+- Clarify rationale for not deploying on schedule.
+
+
+# utf8 1.2.6.9009 (2026-05-13)
+
+## Continuous integration
+
+- Only run fledge on pushes to main.
+
+- Tweak fledge workflow and ccache action.
+
+
+# utf8 1.2.6.9008 (2026-05-06)
+
+## Chore
+
+- Auto-update from GitHub Actions (#96).
+
+## Continuous integration
+
+- Cosmetics.
+
+- Bump action versions.
+
+- Install clang-format-21.
+
+- Align fledge workflow.
+
+
+# utf8 1.2.6.9007 (2026-01-14)
+
+## Continuous integration
+
+- Fix comment (#94).
+
+- Tweaks (#93).
+
+- Test all R versions on branches that start with cran- (#92).
+
+
+# utf8 1.2.6.9006 (2025-11-17)
+
+## Continuous integration
+
+- Install binaries from r-universe for dev workflow (#90).
+
+
+# utf8 1.2.6.9005 (2025-11-12)
+
+## Continuous integration
+
+- Fix reviewdog and add commenting workflow (#88).
+
+
+# utf8 1.2.6.9004 (2025-11-10)
+
+## Continuous integration
+
+- Sync (#86).
+
+
+# utf8 1.2.6.9003 (2025-09-05)
+
+## Chore
+
+- Auto-update from GitHub Actions (#84).
+
+
+# utf8 1.2.6.9002 (2025-08-05)
+
+## Continuous integration
+
+- Format with air, check detritus, better handling of `extra-packages` (#82).
+
+
+# utf8 1.2.6.9001 (2025-06-13)
+
+## Continuous integration
+
+- Try to break R 4.1 builds by adding configure.win.
+
+
+# utf8 1.2.6.9000 (2025-06-09)
+
+- Switching to development version.
+
+
+# utf8 1.2.6 (2025-06-08)
+
+## Chore
+
+- Format with air.
+
+## Continuous integration
+
+- Enhance permissions for workflow (#77).
+
+## Documentation
+
+- Fix URL (@olivroy, #78).
+
+
+# utf8 1.2.5 (2025-05-01)
 
 ## Features
 
@@ -8,228 +359,23 @@
 
 ## Chore
 
-- Show NEWS on CRAN page (#42, #71).
+- Replace `[v]sprintf()` with `[v]snprintf()` (#67).
 
-- Auto-update from GitHub Actions.
+- Add direct include for `snprintf()` (@MichaelChirico, #43).
 
-  Run: https://github.com/patperry/r-utf8/actions/runs/14756861029
-
-- Match indent style.
-
-- Use roxygen2 with Markdown.
-
-## Continuous integration
-
-- Build-ignore.
-
-- Build-ignore.
+- Add ellipsis before optional args (#74).
 
 ## Documentation
 
-- Reference index.
+- Show NEWS on CRAN page (#42, #71).
+
+- Add pkgdown reference index.
+
+- Use roxygen2 (#68, #69) with Markdown.
 
 ## Performance
 
 - Check interrupt every 1024 calls, avoids a division in tight loops.
-
-
-# utf8 1.2.4.9000 (2025-04-30)
-
-## Chore
-
-- Replace `[v]sprintf()` with `[v]snprintf()` (#67).
-
-- Add direct include for snprintf (@MichaelChirico, #43).
-
-## Documentation
-
-- Use roxygen2 (#68, #69).
-
-
-# utf8 1.2.3.9022 (2025-04-30)
-
-## Chore
-
-- Add direct include for snprintf (@MichaelChirico, #43).
-
-- Auto-update from GitHub Actions.
-
-  Run: https://github.com/patperry/r-utf8/actions/runs/14636196819
-
-## Continuous integration
-
-- Permissions, better tests for missing suggests, lints (#66).
-
-- Only fail covr builds if token is given (#65).
-
-- Always use `_R_CHECK_FORCE_SUGGESTS_=false` (#64).
-
-- Correct installation of xml2 (#63).
-
-- Explain (#62).
-
-- Add xml2 for covr, print testthat results (#61).
-
-- Fix (#60).
-
-- Sync (#59).
-
-
-# utf8 1.2.3.9021 (2024-12-09)
-
-## Continuous integration
-
-- Avoid failure in fledge workflow if no changes (#58).
-
-
-# utf8 1.2.3.9020 (2024-12-08)
-
-## Continuous integration
-
-- Fetch tags for fledge workflow to avoid unnecessary NEWS entries (#57).
-
-
-# utf8 1.2.3.9019 (2024-12-07)
-
-## Continuous integration
-
-- Use larger retry count for lock-threads workflow (#56).
-
-
-# utf8 1.2.3.9018 (2024-11-28)
-
-## Continuous integration
-
-- Ignore errors when removing pkg-config on macOS (#55).
-
-
-# utf8 1.2.3.9017 (2024-11-27)
-
-## Continuous integration
-
-- Explicit permissions (#54).
-
-
-# utf8 1.2.3.9016 (2024-11-26)
-
-## Continuous integration
-
-- Use styler from main branch (#53).
-
-
-# utf8 1.2.3.9015 (2024-11-25)
-
-## Continuous integration
-
-- Need to install R on Ubuntu 24.04 (#52).
-
-- Use Ubuntu 24.04 and styler PR (#50).
-
-
-# utf8 1.2.3.9014 (2024-11-22)
-
-## Continuous integration
-
-  - Correctly detect branch protection (#49).
-
-
-# utf8 1.2.3.9013 (2024-11-18)
-
-## Continuous integration
-
-  - Use stable pak (#48).
-
-
-# utf8 1.2.3.9012 (2024-11-11)
-
-## Continuous integration
-
-  - Trigger run (#47).
-    
-      - ci: Trigger run
-    
-      - ci: Latest changes
-
-
-# utf8 1.2.3.9011 (2024-10-28)
-
-## Continuous integration
-
-  - Use pkgdown branch (#46).
-    
-      - ci: Use pkgdown branch
-    
-      - ci: Updates from duckdb
-    
-      - ci: Trigger run
-
-
-# utf8 1.2.3.9010 (2024-09-15)
-
-## Continuous integration
-
-  - Install via R CMD INSTALL ., not pak (#44).
-    
-      - ci: Install via R CMD INSTALL ., not pak
-    
-      - ci: Bump version of upload-artifact action
-
-
-# utf8 1.2.3.9009 (2024-08-31)
-
-## Chore
-
-  - Auto-update from GitHub Actions.
-    
-    Run: https://github.com/patperry/r-utf8/actions/runs/10425486174
-
-  - Auto-update from GitHub Actions.
-    
-    Run: https://github.com/patperry/r-utf8/actions/runs/10200110873
-
-  - Auto-update from GitHub Actions.
-    
-    Run: https://github.com/patperry/r-utf8/actions/runs/9727975031
-
-  - Auto-update from GitHub Actions.
-    
-    Run: https://github.com/patperry/r-utf8/actions/runs/9691616880
-
-## Continuous integration
-
-  - Install local package for pkgdown builds.
-
-  - Improve support for protected branches with fledge.
-
-  - Improve support for protected branches, without fledge.
-
-  - Sync with latest developments.
-
-  - Use v2 instead of master.
-
-  - Inline action.
-
-  - Use dev roxygen2 and decor.
-
-  - Fix on Windows, tweak lock workflow.
-
-  - Avoid checking bashisms on Windows.
-
-  - Better commit message.
-
-  - Bump versions, better default, consume custom matrix.
-
-  - Recent updates.
-
-
-# utf8 1.2.3.9008 (2024-01-24)
-
-- Internal changes only.
-
-
-# utf8 1.2.3.9007 (2024-01-15)
-
-- Internal changes only.
 
 
 # utf8 1.2.4 (2023-10-16)
