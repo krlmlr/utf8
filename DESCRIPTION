@@ -1,6 +1,6 @@
 Package: utf8
 Title: Unicode Text Processing
-Version: 1.2.6.9028
+Version: 1.2.6.9029
 Authors@R: c(
     person(c("Patrick", "O."), "Perry", role = c("aut", "cph")),
     person("Kirill", "Müller", , "kirill@cynkra.com", role = "cre",
@@ -16,6 +16,7 @@ BugReports: https://github.com/krlmlr/utf8/issues
 Depends: 
     R (>= 2.10)
 Suggests:
+    asciicast,
     cli,
     covr,
     knitr,
@@ -26,7 +27,7 @@ Suggests:
 VignetteBuilder: 
     knitr,
     rmarkdown
-Config/roxygen2/version: 8.1.1.9000
+Config/roxygen2/version: 8.1.2.9000
 Config/testthat/edition: 3
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
