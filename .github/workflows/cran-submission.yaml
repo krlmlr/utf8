@@ -1,5 +1,8 @@
 # Submits the package to CRAN with the reusable workflow of krlmlr/r-release-actions.
 # It builds nothing: it uploads the tarball that a green run of R-CMD-check.yaml on the same commit built, checked and uploaded.
+# That run is one dispatched on the same commit with `cran-submission` on:
+# `gh workflow run R-CMD-check.yaml --repo krlmlr/utf8 --ref <branch> -f cran-submission=true`.
+# Dispatch it after the push: a push run and a dispatch run of the same commit share a concurrency group, and the later one cancels the earlier one.
 # Dispatch it by hand on the release branch, or on `main` for a fix made there:
 # `gh workflow run cran-submission.yaml --repo krlmlr/utf8 --ref <branch> [-f dry-run=true]`.
 # Only on krlmlr/utf8: in a fork, the job is skipped.
