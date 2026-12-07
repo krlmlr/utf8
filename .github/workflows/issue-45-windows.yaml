@@ -1,0 +1,75 @@
+# Temporary diagnosis for #45: what `iconv()` gives for the ellipsis on Windows.
+# It lives only on the branch `claude/issue-45-freebsd` and is dropped before the fix merges.
+name: issue-45-windows
+
+on:
+  push:
+    branches:
+      - claude/issue-45-freebsd
+    paths:
+      - .github/workflows/issue-45-windows.yaml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: issue-45-windows-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Write the script
+        shell: bash
+        run: |
+          cat > diagnose.R <<'EOS'
+          show <- function(label, x) {
+            cat("##", label, "\n")
+            print(x)
+          }
+          raw_of <- function(x) if (is.na(x)) NA else paste(charToRaw(x), collapse = " ")
+          probe <- function(label) {
+            cat("\n#", label, "\n")
+            show("Sys.getlocale('LC_CTYPE')", Sys.getlocale("LC_CTYPE"))
+            show("l10n_info()", l10n_info())
+            show("localeToCharset()", localeToCharset())
+            ell <- "…"
+            iell <- iconv(ell, "UTF-8", "")
+            show("iell: bytes", raw_of(iell))
+            show("iell: Encoding", Encoding(iell))
+            show("iell: is.na", is.na(iell))
+            show("iell: identical to ell", identical(iell, ell))
+            show("iell: validUTF8", validUTF8(iell))
+            back <- iconv(iell, "", "UTF-8")
+            show("back: bytes", raw_of(back))
+            show("back: Encoding", Encoding(back))
+            show("back: identical to ell", identical(back, ell))
+            show("to '' toRaw", iconv(ell, "UTF-8", "", toRaw = TRUE))
+            show("to CP1252: bytes", raw_of(iconv(ell, "UTF-8", "CP1252")))
+            show("from CP1252 back: bytes", raw_of(iconv(iell, "CP1252", "UTF-8")))
+            show("enc2native(ell): bytes", raw_of(enc2native(ell)))
+            show("enc2native(ell): Encoding", Encoding(enc2native(ell)))
+            show("enc2utf8(iell): bytes", raw_of(enc2utf8(iell)))
+            show("iconv('\\u6027', 'UTF-8', ''): bytes", raw_of(iconv("性", "UTF-8", "")))
+          }
+          show("R.version.string", R.version.string)
+          show("extSoftVersion()", extSoftVersion())
+          probe("as started")
+          show("Sys.setlocale 1252", Sys.setlocale("LC_CTYPE", "English_United States.1252"))
+          probe("English_United States.1252")
+          show("Sys.setlocale C", Sys.setlocale("LC_CTYPE", "C"))
+          probe("C")
+          EOS
+
+      - name: Diagnose
+        shell: bash
+        run: |
+          Rscript diagnose.R 2>&1 | tee diagnose.txt
+          {
+            echo '```'
+            cat diagnose.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
