@@ -469,3 +469,30 @@ test_that("'utf8_format' use ... ellipsis for bytes", {
 
   expect_equal(utf8_format(x, chars = 6), y)
 })
+
+test_that("'utf8_format' uses an ASCII ellipsis unless the native encoding has one", {
+  # `native`: what converting the ellipsis to the native encoding gives.
+  # Some iconv() implementations fail for a missing character, others substitute.
+  format_with_iconv <- function(native) {
+    local_mocked_bindings(
+      iconv = function(x, from, to, ...) {
+        if (identical(to, "")) {
+          native
+        } else if (identical(from, "") && identical(x, "…")) {
+          # The native encoding has the character: converting back is faithful.
+          x
+        } else {
+          base::iconv(x, from, to, ...)
+        }
+      }
+    )
+    utf8_format("foobar", chars = 2, utf8 = TRUE)
+  }
+
+  expect_equal(format_with_iconv("?"), "fo...")
+  expect_equal(format_with_iconv("*"), "fo...")
+  expect_equal(format_with_iconv(""), "fo...")
+  expect_equal(format_with_iconv("..."), "fo...")
+  expect_equal(format_with_iconv(NA_character_), "fo...")
+  expect_equal(format_with_iconv("…"), "fo…")
+})
