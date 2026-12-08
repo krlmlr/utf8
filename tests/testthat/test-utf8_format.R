@@ -478,21 +478,25 @@ test_that("'utf8_format' uses an ASCII ellipsis unless the native encoding has o
       iconv = function(x, from, to, ...) {
         if (identical(to, "")) {
           native
-        } else if (identical(from, "") && identical(x, "…")) {
-          # The native encoding has the character: converting back is faithful.
-          x
         } else {
           base::iconv(x, from, to, ...)
         }
       }
     )
-    utf8_format("foobar", chars = 2, utf8 = TRUE)
+    charToRaw(utf8_format("foobar", chars = 2, utf8 = TRUE))
   }
 
-  expect_equal(format_with_iconv("?"), "fo...")
-  expect_equal(format_with_iconv("*"), "fo...")
-  expect_equal(format_with_iconv(""), "fo...")
-  expect_equal(format_with_iconv("..."), "fo...")
-  expect_equal(format_with_iconv(NA_character_), "fo...")
-  expect_equal(format_with_iconv("…"), "fo…")
+  ascii <- charToRaw("fo...")
+  expect_identical(format_with_iconv("?"), ascii)
+  expect_identical(format_with_iconv("*"), ascii)
+  expect_identical(format_with_iconv(""), ascii)
+  expect_identical(format_with_iconv("..."), ascii)
+  expect_identical(format_with_iconv(NA_character_), ascii)
+
+  # The native encoding has the character: UTF-8, then Windows code page 1252,
+  # where iconv() marks the result as latin1 and converting it back gives U+0085.
+  expect_identical(format_with_iconv("\u2026"), charToRaw("fo\u2026"))
+  cp1252 <- "\x85"
+  Encoding(cp1252) <- "latin1"
+  expect_identical(format_with_iconv(cp1252), charToRaw("fo\u2026"))
 })
