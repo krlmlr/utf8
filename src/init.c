@@ -19,22 +19,17 @@
 #include <R_ext/Rdynload.h>
 #include "rutf8.h"
 
-#define CALLDEF(name, n)  {#name, (DL_FUNC) &name, n}
+#define CALLDEF(name, n) { #name, (DL_FUNC) & name, n }
 
 static const R_CallMethodDef CallEntries[] = {
-	CALLDEF(rutf8_as_utf8, 1),
-        CALLDEF(rutf8_render_table, 14),
-	CALLDEF(rutf8_utf8_encode, 7),
-	CALLDEF(rutf8_utf8_format, 11),
-	CALLDEF(rutf8_utf8_normalize, 5),
-	CALLDEF(rutf8_utf8_valid, 1),
-	CALLDEF(rutf8_utf8_width, 4),
-        {NULL, NULL, 0}
+  CALLDEF(rutf8_as_utf8, 1),        CALLDEF(rutf8_render_table, 14),
+  CALLDEF(rutf8_utf8_encode, 7),    CALLDEF(rutf8_utf8_format, 11),
+  CALLDEF(rutf8_utf8_normalize, 5), CALLDEF(rutf8_utf8_valid, 1),
+  CALLDEF(rutf8_utf8_width, 4),     { NULL, NULL, 0 }
 };
 
-void R_init_utf8(DllInfo *dll)
-{
-	R_registerRoutines(dll, NULL, CallEntries, NULL, NULL);
-	R_useDynamicSymbols(dll, FALSE);
-	R_forceSymbols(dll, TRUE);
+void R_init_utf8(DllInfo* dll) {
+  R_registerRoutines(dll, NULL, CallEntries, NULL, NULL);
+  R_useDynamicSymbols(dll, FALSE);
+  R_forceSymbols(dll, TRUE);
 }
