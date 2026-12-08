@@ -93,7 +93,8 @@ utf8_format <- function(
   iellipsis <- iconv(ellipsis, "UTF-8", "")
   # Where the native encoding lacks the character, iconv() fails on some platforms
   # and substitutes or transliterates on others, such as with "?" on FreeBSD.
-  if (is.na(iellipsis) || !identical(iconv(iellipsis, "", "UTF-8"), ellipsis)) {
+  # No encoding spells the character in ASCII bytes only.
+  if (is.na(iellipsis) || all(charToRaw(iellipsis) < 0x80)) {
     ellipsis <- "..."
     wellipsis <- 3L
   } else {
