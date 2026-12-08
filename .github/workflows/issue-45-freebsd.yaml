@@ -1,0 +1,237 @@
+# Temporary reproducer for #45 (test failures on FreeBSD with `LC_ALL=C.UTF-8`).
+# It lives only on the branch `claude/issue-45-freebsd` and is dropped before the fix merges.
+#
+# One run tests two trees in a FreeBSD VM:
+# - `base`: the unchanged tree of the default branch, expected to fail;
+# - `branch`: the tree of this branch, expected to pass once it carries the fix.
+# The last step fails the job unless both expectations hold.
+name: issue-45-freebsd
+
+on:
+  push:
+    branches:
+      - claude/issue-45-freebsd
+    paths:
+      - .github/workflows/issue-45-freebsd.yaml
+      - DESCRIPTION
+      - NAMESPACE
+      - R/**
+      - src/**
+      - tests/**
+
+permissions:
+  contents: read
+
+concurrency:
+  group: issue-45-freebsd-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  freebsd:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Export the unchanged tree of the default branch
+        run: |
+          mkdir -p issue-45/base issue-45/branch issue-45/out
+          git archive origin/main | tar -x -C issue-45/base
+          git archive HEAD | tar -x -C issue-45/branch
+          {
+            echo "base: $(git rev-parse origin/main)"
+            echo "branch: $(git rev-parse HEAD)"
+          } | tee issue-45/out/commits.txt
+
+      - name: Write the scripts that run in the VM
+        run: |
+          cat > issue-45/diagnose.R <<'EOF'
+          show <- function(label, x) {
+            cat("##", label, "\n")
+            print(x)
+          }
+          probe <- function(label) {
+            cat("\n#", label, "\n")
+            show("Sys.getlocale('LC_CTYPE')", Sys.getlocale("LC_CTYPE"))
+            show("l10n_info()", l10n_info())
+            show("iconv('\\u2026', 'UTF-8', '')", iconv("…", "UTF-8", ""))
+            show("iconv('\\u2026', 'UTF-8', 'ASCII')", iconv("…", "UTF-8", "ASCII"))
+            show("iconv('\\u2026', 'UTF-8', 'US-ASCII')", iconv("…", "UTF-8", "US-ASCII"))
+            show("enc2native('\\u2026')", enc2native("…"))
+            show("utf8::output_utf8()", utf8::output_utf8())
+            show("utf8::utf8_format('foo', chars = 0)", utf8::utf8_format("foo", chars = 0))
+            show("utf8::utf8_encode('\\u00a3')", utf8::utf8_encode("£"))
+          }
+          show("R.version.string", R.version.string)
+          show("extSoftVersion()", extSoftVersion())
+          show("Sys.getlocale()", Sys.getlocale())
+          probe("as started")
+          show("Sys.setlocale('LC_CTYPE', 'C')", Sys.setlocale("LC_CTYPE", "C"))
+          probe("after Sys.setlocale('LC_CTYPE', 'C')")
+          for (ctype in c("en_US.utf8", "en_US.UTF-8", "C.UTF-8")) {
+            show(
+              paste0("Sys.setlocale('LC_CTYPE', '", ctype, "')"),
+              suppressWarnings(Sys.setlocale("LC_CTYPE", ctype))
+            )
+          }
+          probe("after the last Sys.setlocale()")
+          EOF
+
+          cat > issue-45/run-tests.R <<'EOF'
+          args <- commandArgs(trailingOnly = TRUE)
+          name <- args[[1]]
+          out <- args[[2]]
+          library(testthat)
+          res <- test_dir(
+            file.path("issue-45", name, "tests", "testthat"),
+            package = "utf8",
+            load_package = "installed",
+            reporter = "check",
+            stop_on_failure = FALSE,
+            stop_on_warning = FALSE
+          )
+          df <- as.data.frame(res)
+          bad <- df[df$failed > 0 | df$error, , drop = FALSE]
+          counts <- c(
+            FAIL = sum(df$failed) + sum(df$error),
+            WARN = sum(df$warning),
+            SKIP = sum(df$skipped),
+            PASS = sum(df$passed)
+          )
+          writeLines(
+            paste0(names(counts), "=", counts),
+            file.path(out, paste0("counts-", name, ".txt"))
+          )
+          writeLines(
+            sprintf("%s: %s (%d)", bad$file, bad$test, bad$failed + bad$error),
+            file.path(out, paste0("failed-", name, ".txt"))
+          )
+          skips <- unlist(lapply(res, function(test) {
+            vapply(
+              Filter(function(x) inherits(x, "expectation_skip"), test$results),
+              function(x) paste0(test$file, ": ", test$test, ": ", conditionMessage(x)),
+              ""
+            )
+          }))
+          writeLines(as.character(skips), file.path(out, paste0("skipped-", name, ".txt")))
+          EOF
+
+          cat > issue-45/run.sh <<'EOF'
+          #!/bin/sh
+          # Never fails: the verdict is read from the files in issue-45/out.
+          out=issue-45/out
+          {
+            uname -a
+            freebsd-version
+            echo "--- locale"
+            locale
+            echo "--- pkg info"
+            pkg info -E R R-cran-testthat R-cran-withr libiconv 2>&1
+          } > "$out/system.txt" 2>&1
+          for name in base branch; do
+            lib="$PWD/issue-45/lib-$name"
+            mkdir -p "$lib"
+            if R CMD INSTALL --library="$lib" "issue-45/$name" > "$out/install-$name.log" 2>&1; then
+              if [ "$name" = base ]; then
+                R_LIBS="$lib" Rscript issue-45/diagnose.R > "$out/diagnose.txt" 2>&1
+              fi
+              R_LIBS="$lib" Rscript issue-45/run-tests.R "$name" "$out" > "$out/tests-$name.log" 2>&1
+              echo "exit=$?" > "$out/status-$name.txt"
+            else
+              echo "exit=install-failed" > "$out/status-$name.txt"
+            fi
+          done
+          true
+          EOF
+
+      - name: Test both trees on FreeBSD
+        uses: vmactions/freebsd-vm@811efaaac0668df8bfb8308c3ec997b5ab50037b # v1.6.0
+        env:
+          LC_ALL: C.UTF-8
+          LANG: C.UTF-8
+        with:
+          envs: LC_ALL LANG
+          usesh: true
+          copyback: true
+          prepare: |
+            pkg install -y R R-cran-testthat R-cran-withr
+          run: |
+            sh issue-45/run.sh
+
+      - name: Report
+        if: always() && !cancelled()
+        run: |
+          out=issue-45/out
+          {
+            echo "## Reproducer for #45 on FreeBSD"
+            echo
+            echo '```'
+            cat "$out/commits.txt"
+            cat "$out/system.txt" 2>/dev/null || echo "no system.txt"
+            echo '```'
+            for name in base branch; do
+              echo
+              echo "### Tree \`$name\`"
+              echo
+              echo '```'
+              cat "$out/status-$name.txt" "$out/counts-$name.txt" 2>/dev/null || echo "no result"
+              echo '```'
+              echo
+              echo "Failed tests:"
+              echo
+              echo '```'
+              cat "$out/failed-$name.txt" 2>/dev/null
+              echo '```'
+              echo
+              echo "<details><summary>Skipped tests</summary>"
+              echo
+              echo '```'
+              cat "$out/skipped-$name.txt" 2>/dev/null
+              echo '```'
+              echo
+              echo "</details>"
+            done
+            echo
+            echo "### Diagnosis"
+            echo
+            echo '```'
+            cat "$out/diagnose.txt" 2>/dev/null || echo "no diagnose.txt"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          for file in "$out"/install-*.log "$out"/tests-*.log "$out/diagnose.txt"; do
+            echo "::group::$file"
+            cat "$file" || true
+            echo "::endgroup::"
+          done
+
+      - name: Verdict
+        if: always() && !cancelled()
+        run: |
+          out=issue-45/out
+          fail() {
+            sed -n 's/^FAIL=//p' "$out/counts-$1.txt" 2>/dev/null
+          }
+          base=$(fail base)
+          branch=$(fail branch)
+          verdict=ok
+          if [ -z "$base" ] || [ "$base" -eq 0 ]; then
+            echo "::error::The unchanged tree did not fail: FAIL=${base:-unknown}"
+            verdict=failed
+          fi
+          if [ -z "$branch" ] || [ "$branch" -ne 0 ]; then
+            echo "::error::The tree of the branch does not pass: FAIL=${branch:-unknown}"
+            verdict=failed
+          fi
+          {
+            echo
+            echo "### Verdict"
+            echo
+            echo "- \`base\` (unchanged, expected red): FAIL=${base:-unknown}"
+            echo "- \`branch\` (expected green once fixed): FAIL=${branch:-unknown}"
+            echo "- reproduced and fixed: $verdict"
+          } >> "$GITHUB_STEP_SUMMARY"
+          [ "$verdict" = ok ]
