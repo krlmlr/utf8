@@ -469,3 +469,34 @@ test_that("'utf8_format' use ... ellipsis for bytes", {
 
   expect_equal(utf8_format(x, chars = 6), y)
 })
+
+test_that("'utf8_format' uses an ASCII ellipsis unless the native encoding has one", {
+  # `native`: what converting the ellipsis to the native encoding gives.
+  # Some iconv() implementations fail for a missing character, others substitute.
+  format_with_iconv <- function(native) {
+    local_mocked_bindings(
+      iconv = function(x, from, to, ...) {
+        if (identical(to, "")) {
+          native
+        } else {
+          base::iconv(x, from, to, ...)
+        }
+      }
+    )
+    charToRaw(utf8_format("foobar", chars = 2, utf8 = TRUE))
+  }
+
+  ascii <- charToRaw("fo...")
+  expect_identical(format_with_iconv("?"), ascii)
+  expect_identical(format_with_iconv("*"), ascii)
+  expect_identical(format_with_iconv(""), ascii)
+  expect_identical(format_with_iconv("..."), ascii)
+  expect_identical(format_with_iconv(NA_character_), ascii)
+
+  # The native encoding has the character: UTF-8, then Windows code page 1252,
+  # where iconv() marks the result as latin1 and converting it back gives U+0085.
+  expect_identical(format_with_iconv("\u2026"), charToRaw("fo\u2026"))
+  cp1252 <- "\x85"
+  Encoding(cp1252) <- "latin1"
+  expect_identical(format_with_iconv(cp1252), charToRaw("fo\u2026"))
+})
