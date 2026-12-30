@@ -29,3 +29,5 @@
 ^[\.]?air\.toml$
 ^\.vscode$
 ^\.ccache$
+^\.clang-format$
+^\.clang-format-ignore$
