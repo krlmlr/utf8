@@ -129,6 +129,7 @@ Cite *utf8* with the following BibTeX entry:
     @Manual{,
       title = {utf8: Unicode Text Processing},
       author = {Patrick O. Perry},
+      year = {2026},
       note = {R package version 1.2.6},
       url = {https://krlmlr.github.io/utf8/},
     }
