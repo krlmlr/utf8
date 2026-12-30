@@ -13,7 +13,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/krlmlr/utf8/blob/claude/release-1.2.7/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/krlmlr/utf8/blob/main/DESCRIPTION)
 
 Perry PO (2026). *utf8: Unicode Text Processing*. R package version
 1.2.6.9029, <https://krlmlr.github.io/utf8/>.
