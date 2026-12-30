@@ -91,7 +91,10 @@ utf8_format <- function(
 
   ellipsis <- "\u2026"
   iellipsis <- iconv(ellipsis, "UTF-8", "")
-  if (is.na(iellipsis) || identical(iellipsis, "...")) {
+  # Where the native encoding lacks the character, iconv() fails on some platforms
+  # and substitutes or transliterates on others, such as with "?" on FreeBSD.
+  # No encoding spells the character in ASCII bytes only.
+  if (is.na(iellipsis) || all(charToRaw(iellipsis) < 0x80)) {
     ellipsis <- "..."
     wellipsis <- 3L
   } else {
