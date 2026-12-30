@@ -1,5 +1,24 @@
 # Changelog
 
+## utf8 1.2.6.9029 (2026-12-03)
+
+### Chore
+
+- Auto-update from GitHub Actions
+  ([\#140](https://github.com/krlmlr/utf8/issues/140)).
+
+## utf8 1.2.6.9028 (2026-11-27)
+
+### Chore
+
+- Tidy DESCRIPTION with usethis::use_tidy_description()
+  ([\#137](https://github.com/krlmlr/utf8/issues/137)).
+
+### Continuous integration
+
+- Sync the workflows with cynkra/cynkratemplate
+  ([\#136](https://github.com/krlmlr/utf8/issues/136)).
+
 ## utf8 1.2.6.9027 (2026-11-27)
 
 ### Continuous integration
@@ -336,8 +355,6 @@
 
 ## utf8 1.2.6 (2025-06-08)
 
-CRAN release: 2025-06-08
-
 ### Chore
 
 - Format with air.
@@ -353,8 +370,6 @@ CRAN release: 2025-06-08
   [\#78](https://github.com/krlmlr/utf8/issues/78)).
 
 ## utf8 1.2.5 (2025-05-01)
-
-CRAN release: 2025-05-01
 
 ### Features
 
@@ -393,14 +408,10 @@ CRAN release: 2025-05-01
 
 ## utf8 1.2.4 (2023-10-16)
 
-CRAN release: 2023-10-22
-
 - Fix compatibility with macOS 14
   ([\#39](https://github.com/krlmlr/utf8/issues/39)).
 
 ## utf8 1.2.3 (2023-01-30)
-
-CRAN release: 2023-01-31
 
 ### Features
 
@@ -415,8 +426,6 @@ CRAN release: 2023-01-31
 
 ## utf8 1.2.2 (2021-07-24)
 
-CRAN release: 2021-07-24
-
 - Reenable all tests.
 - [`utf8_width()`](https://krlmlr.github.io/utf8/dev/reference/utf8_width.md)
   now reports correct widths for narrow emojis
@@ -424,15 +433,11 @@ CRAN release: 2021-07-24
 
 ## utf8 1.2.1 (2021-03-10)
 
-CRAN release: 2021-03-12
-
 - Use Unicode and Emoji standards version 13.0 via upgrade to latest
   `utf8lite`.
 - Silence test on macOS.
 
 ## utf8 1.1.4 (2018-05-24)
-
-CRAN release: 2018-05-24
 
 ### BUG FIXES
 
@@ -443,8 +448,6 @@ CRAN release: 2018-05-24
   `"\U1F469\U200D\U2764\UFE0F\U200D\U1F48B\U200D\U1F469"`.
 
 ## utf8 1.1.3 (2018-01-03)
-
-CRAN release: 2018-01-03
 
 ### MINOR IMPROVEMENTS
 
@@ -466,8 +469,6 @@ CRAN release: 2018-01-03
 
 ## utf8 1.1.2 (2017-12-14)
 
-CRAN release: 2017-12-14
-
 ### BUG FIXES
 
 - Fix bug in
@@ -476,16 +477,12 @@ CRAN release: 2017-12-14
 
 ## utf8 1.1.1 (2017-11-28)
 
-CRAN release: 2017-11-29
-
 ### BUG FIXES
 
 - Fix PROTECT bug in
   [`as_utf8()`](https://krlmlr.github.io/utf8/dev/reference/as_utf8.md).
 
 ## utf8 1.1.0 (2017-11-20)
-
-CRAN release: 2017-11-20
 
 ### NEW FEATURES
 
@@ -531,8 +528,6 @@ CRAN release: 2017-11-20
   (the R version is still present).
 
 ## utf8 1.0.0 (2017-11-06)
-
-CRAN release: 2017-11-07
 
 ### NEW FEATURES
 
