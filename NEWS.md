@@ -10,8 +10,9 @@
 
 - The README states the goals and non-goals of the package (#121).
 
-- The README and the website point to the <https://github.com/krlmlr/utf8> repository,
-  including the instructions for installing the development version (#116, #118, #122, #123).
+- The README and the website point to the <https://github.com/krlmlr/utf8> repository (#118, #122, #123).
+
+- The README installs the development version with `pak::pak("krlmlr/utf8")` (#116, #122).
 
 
 # utf8 1.2.6 (2025-06-08)
