@@ -14,12 +14,14 @@
   ([\#121](https://github.com/krlmlr/utf8/issues/121)).
 
 - The README and the website point to the
-  <https://github.com/krlmlr/utf8> repository, including the
-  instructions for installing the development version
+  <https://github.com/krlmlr/utf8> repository
+  ([\#118](https://github.com/krlmlr/utf8/issues/118),
+  [\#122](https://github.com/krlmlr/utf8/issues/122)).
+
+- The README installs the development version with
+  `pak::pak("krlmlr/utf8")`
   ([\#116](https://github.com/krlmlr/utf8/issues/116),
-  [\#118](https://github.com/krlmlr/utf8/issues/118),
-  [\#122](https://github.com/krlmlr/utf8/issues/122),
-  [\#123](https://github.com/krlmlr/utf8/issues/123)).
+  [\#122](https://github.com/krlmlr/utf8/issues/122)).
 
 ## utf8 1.2.6 (2025-06-08)
 
