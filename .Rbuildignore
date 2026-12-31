@@ -20,7 +20,6 @@
 ^codecov\.yml$
 ^README\.html$
 ^CRAN-RELEASE$
-^cran-comments\.md$
 ^\.cache$
 ^compile_commands\.json$
 ^src/\.editorconfig$

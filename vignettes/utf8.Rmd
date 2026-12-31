@@ -287,7 +287,7 @@ On Windows, a bug in the current version of R (fixed in R-devel) prevents using 
 
 When you try to print Unicode in R, the system will first try to determine whether the code is printable or not.
 Non-printable codes include control codes and unassigned codes.
-On Mac OS, R uses an outdated function to make this determination, so it is unable to print most emoji.
+On macOS, R uses an outdated function to make this determination, so it is unable to print most emoji.
 The `utf8_print` function uses the most recent version (10.0.0) of the Unicode standard,
 and will print all Unicode characters supported by your system:
 
@@ -439,7 +439,7 @@ For reading in exotic file formats like PDF or Word, try the [readtext][readtext
 
 [emoji-data]: http://www.unicode.org/Public/emoji/5.0/emoji-data.txt
 
-[gutenberg]: http://www.gutenberg.org
+[gutenberg]: https://www.gutenberg.org/
 
 [readr]: https://github.com/tidyverse/readr#readme
 
@@ -447,7 +447,7 @@ For reading in exotic file formats like PDF or Word, try the [readtext][readtext
 
 [spolsky2003]: https://www.joelonsoftware.com/2003/10/08/the-absolute-minimum-every-software-developer-absolutely-positively-must-know-about-unicode-and-character-sets-no-excuses/
 
-[unicode]: http://unicode.org/charts/
+[unicode]: http://unicode.org/Public/latest/charts/
 
 [unicode-data]: http://www.unicode.org/Public/10.0.0/ucd/UnicodeData.txt
 

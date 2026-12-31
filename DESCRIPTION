@@ -1,7 +1,7 @@
 Package: utf8
 Title: Unicode Text Processing
-Version: 1.2.6.9029
-Date: 2026-12-07
+Version: 1.2.7
+Date: 2027-01-07
 Authors@R: c(
     person(c("Patrick", "O."), "Perry", role = c("aut", "cph")),
     person("Kirill", "Müller", , "kirill@cynkra.com", role = "cre",
@@ -31,3 +31,4 @@ Config/roxygen2/version: 8.1.2.9000
 Config/testthat/edition: 3
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
+Language: en-US
