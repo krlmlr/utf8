@@ -8,9 +8,10 @@ first choosing an *encoding* for the text that assigns each character a
 numerical value, and then translating the sequence of characters in the
 text to the corresponding sequence of numbers specified by the encoding.
 Today, most new text is encoded according to the [Unicode
-standard](http://unicode.org/charts/), specifically the 8-bit block
-Unicode Transfer Format, [UTF-8](https://en.wikipedia.org/wiki/UTF-8).
-Joel Spolsky gives a good overview of the situation in an [essay from
+standard](http://unicode.org/Public/latest/charts/), specifically the
+8-bit block Unicode Transfer Format,
+[UTF-8](https://en.wikipedia.org/wiki/UTF-8). Joel Spolsky gives a good
+overview of the situation in an [essay from
 2003](https://www.joelonsoftware.com/2003/10/08/the-absolute-minimum-every-software-developer-absolutely-positively-must-know-about-unicode-and-character-sets-no-excuses/).
 
 The software community has mostly moved to UTF-8 as a standard for text
@@ -22,7 +23,7 @@ ones and zeros.
 
 We will demonstrate the difficulties of encodings with the text of Jane
 Austen’s novel, *Mansfield Park* provided by [Project
-Gutenberg](http://www.gutenberg.org). We will download the text, then
+Gutenberg](https://www.gutenberg.org/). We will download the text, then
 read in the lines of the novel.
 
 ``` r
@@ -273,11 +274,11 @@ second method.
 
 When you try to print Unicode in R, the system will first try to
 determine whether the code is printable or not. Non-printable codes
-include control codes and unassigned codes. On Mac OS, R uses an
-outdated function to make this determination, so it is unable to print
-most emoji. The `utf8_print` function uses the most recent version
-(10.0.0) of the Unicode standard, and will print all Unicode characters
-supported by your system:
+include control codes and unassigned codes. On macOS, R uses an outdated
+function to make this determination, so it is unable to print most
+emoji. The `utf8_print` function uses the most recent version (10.0.0)
+of the Unicode standard, and will print all Unicode characters supported
+by your system:
 
 ``` r
 
