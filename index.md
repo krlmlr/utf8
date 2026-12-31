@@ -107,7 +107,7 @@ utf8_normalize("𝖸𝗈 𝐔𝐧𝐢𝐜𝐨𝐝𝐞 𝗅 𝗁𝖾𝗋𝖽 𝕌
 
 ### Print emoji
 
-On some platforms (including MacOS),
+On some platforms (including macOS),
 the R implementation of `print()` uses an outdated version of the Unicode standard to determine which characters are printable.
 Use `utf8_print()` for an updated print function:
 
