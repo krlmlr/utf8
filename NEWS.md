@@ -1,6 +1,6 @@
 <!-- NEWS.md is maintained by https://fledge.cynkra.com, contributors should not edit this file -->
 
-# utf8 1.2.7 (2027-01-11)
+# utf8 1.2.7 (2027-01-07)
 
 ## Bug fixes
 
