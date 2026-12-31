@@ -439,7 +439,7 @@ For reading in exotic file formats like PDF or Word, try the [readtext][readtext
 
 [emoji-data]: http://www.unicode.org/Public/emoji/5.0/emoji-data.txt
 
-[gutenberg]: http://www.gutenberg.org
+[gutenberg]: https://www.gutenberg.org/
 
 [readr]: https://github.com/tidyverse/readr#readme
 
@@ -447,7 +447,7 @@ For reading in exotic file formats like PDF or Word, try the [readtext][readtext
 
 [spolsky2003]: https://www.joelonsoftware.com/2003/10/08/the-absolute-minimum-every-software-developer-absolutely-positively-must-know-about-unicode-and-character-sets-no-excuses/
 
-[unicode]: http://unicode.org/charts/
+[unicode]: http://unicode.org/Public/latest/charts/
 
 [unicode-data]: http://www.unicode.org/Public/10.0.0/ucd/UnicodeData.txt
 
